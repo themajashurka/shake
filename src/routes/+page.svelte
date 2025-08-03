@@ -34,9 +34,7 @@
 
 	function refresh() {
 		const _glass = new Glass(
-			$state
-				.snapshot(shakes)
-				.map((name, i) => new Shake((200 / (shakesCount - 1)) * i + Math.random() * 10, name)),
+			$state.snapshot(shakes).map((name, i) => new Shake((200 / (shakesCount - 1)) * i, name)),
 			stepSize * stepResolution,
 			$state.snapshot(edges),
 			$state.snapshot(edgeResistances)
@@ -147,13 +145,15 @@
 						{#each glass.shakes as shake}
 							<tr>
 								{#each shake.edges as edge}
-									<td
-										>{shake.name}
-										{edge.deltaEnergy > 0 ? 'transfers' : 'gets'}
-										{Math.abs(edge.deltaEnergy).toFixed(2)}
-										{edge.deltaEnergy > 0 ? 'to' : 'from'}
-										{edge.shakeTo.name}</td
-									>
+									{#if edge.deltaEnergy > 0}
+										<td
+											>{shake.name}
+											transfers
+											{edge.deltaEnergy.toFixed(2)}
+											to
+											{edge.shakeTo.name}</td
+										>
+									{/if}
 								{/each}
 							</tr>
 						{/each}
@@ -232,9 +232,6 @@
 	table {
 		background-color: yellow;
 		margin: 1em;
-	}
-	#tables {
-		display: none;
 	}
 
 	.tick {
